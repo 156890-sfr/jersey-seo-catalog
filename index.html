@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>去水印成品分类展示原型 · 足球球衣图库 (第 4–206 批)</title>
+  <link rel="stylesheet" href="./styles.css?v=20261223" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">JERSEY CATALOG</div>
+        <div>
+          <h1>去水印成品分类展示台</h1>
+          <p class="subtitle">第 4–206 批 · 按相册聚合 · 球队 / 款式 / 正背面多维筛选 · SEO/GEO/AEO 就绪</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="mode-switch" role="group" aria-label="视图切换">
+          <button id="btnModeAlbum" class="mode-btn active" data-mode="album">相册聚合 (<span id="statAlbums">-</span>)</button>
+          <button id="btnModePhoto" class="mode-btn" data-mode="photo">单张明细 (<span id="statPhotos">-</span>)</button>
+        </div>
+        <a href="./image-sitemap.xml" target="_blank" class="btn-secondary" style="text-decoration:none">查看 Sitemap</a>
+        <button id="btnExportJson" class="btn-secondary">导出当前筛选 JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-pill"><span class="stat-label">总成品</span><strong id="kpiPhotos">-</strong></div>
+      <div class="stat-pill"><span class="stat-label">聚合相册</span><strong id="kpiAlbums">-</strong></div>
+      <div class="stat-pill"><span class="stat-label">双面齐全 (2/2)</span><strong id="kpiPairs">-</strong></div>
+      <div class="stat-pill"><span class="stat-label">覆盖批次</span><strong>第 4–206 批</strong></div>
+      <div class="stat-pill"><span class="stat-label">当前匹配</span><strong id="kpiFiltered">-</strong></div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="filter-group">
+        <label class="filter-label" for="searchInput">关键词 / 相册编号搜索</label>
+        <input id="searchInput" type="search" placeholder="如：曼联、170449274、ETIHAD..." />
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">联赛 / 分类</div>
+        <div id="leagueFilters" class="chip-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">球队 <span class="muted" id="teamCountHint"></span></div>
+        <div id="teamFilters" class="team-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">款式类型</div>
+        <div id="kitFilters" class="chip-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">版本</div>
+        <div id="versionFilters" class="chip-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">视角 / 完整度</div>
+        <div id="viewFilters" class="chip-list"></div>
+      </div>
+
+      <button id="btnResetFilters" class="btn-reset">重置全部筛选</button>
+    </aside>
+
+    <section class="content">
+      <div class="toolbar">
+        <div id="activeFilterSummary" class="active-summary">显示全部数据</div>
+        <div class="sort-wrap">
+          <label for="sortSelect">排序：</label>
+          <select id="sortSelect">
+            <option value="batch-desc">最新批次优先</option>
+            <option value="batch-asc">最早批次优先</option>
+            <option value="team-asc">按球队名称</option>
+            <option value="album-desc">按相册编号</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        没有匹配当前筛选条件的成品，请尝试放宽筛选条件或重置。
+      </div>
+      <div id="paginationBar" class="pagination"></div>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20261223"></script>
+</body>
+</html>

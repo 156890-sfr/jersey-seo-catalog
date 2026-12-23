@@ -1,0 +1,5 @@
+# Exclude raw JPGs, hardlinked category mirror, and local build scripts from GitHub Pages deploy
+images/
+images-by-category/
+scripts/
+.DS_Store
